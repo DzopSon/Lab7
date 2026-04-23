@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Lab7.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Lab7.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Lab7">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+	
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Wprowadz sekwencje DNA:" Grid.Row="0" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+        <TextBox Text="{Binding InputSequence, Mode=TwoWay}" AcceptsReturn="True" Height="120" Grid.Row="1" FontFamily="Consolas" />
+
+        <StackPanel Orientation="Vertical" Grid.Row="2" Margin="0,8,0,0">
+            <Button Content="Policz" Command="{Binding CountCommand}" Width="120" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+            <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="4" Padding="6">
+                <ScrollViewer VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Visible">
+                    <StackPanel>
+                        <TextBlock Text="Wyniki:" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                        <ListBox ItemsSource="{Binding Results}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate DataType="vm:SequenceCount">
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <TextBlock Text="{Binding Sequence}" Width="96" FontFamily="Consolas"/>
+                                        <TextBlock Text="{Binding Count}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Window>
